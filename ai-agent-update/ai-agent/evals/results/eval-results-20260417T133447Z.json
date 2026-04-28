@@ -1,0 +1,139 @@
+{
+  "cases_file": "/Users/igorgurin/Documents/ai-agent/evals/test_cases.json",
+  "summary": {
+    "total_cases": 4,
+    "passed_cases": 3,
+    "failed_cases": 1,
+    "average_total_ms": 22394.56
+  },
+  "results": [
+    {
+      "input": "Покажи доступные арены на завтра",
+      "expected_actions": [
+        "get_list_of_arenas"
+      ],
+      "actual_actions": [
+        "get_list_of_arenas"
+      ],
+      "success": true,
+      "comparison": {
+        "all_expected_present": true,
+        "missing_actions": [],
+        "unexpected_actions": []
+      },
+      "timings_ms": {
+        "knowledge": 4959.51,
+        "planner": 5169.51,
+        "reviewer": 6550.82,
+        "executor": 341.88,
+        "total": 17022.92
+      },
+      "review_issues": [],
+      "execution_statuses": [
+        {
+          "action": "get_list_of_arenas",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "input": "Покажи свободные слоты для манежа 1 на завтра",
+      "expected_actions": [
+        "get_available_slots"
+      ],
+      "actual_actions": [
+        "request_missing_information",
+        "request_missing_information"
+      ],
+      "success": false,
+      "comparison": {
+        "all_expected_present": false,
+        "missing_actions": [
+          "get_available_slots"
+        ],
+        "unexpected_actions": [
+          "request_missing_information"
+        ]
+      },
+      "timings_ms": {
+        "knowledge": 9194.56,
+        "planner": 5477.13,
+        "reviewer": 8671.33,
+        "executor": 0.66,
+        "total": 23345.18
+      },
+      "review_issues": [],
+      "execution_statuses": [
+        {
+          "action": "request_missing_information",
+          "status": "needs_input"
+        },
+        {
+          "action": "request_missing_information",
+          "status": "needs_input"
+        }
+      ]
+    },
+    {
+      "input": "Покажи свободные слоты на завтра",
+      "expected_actions": [
+        "request_missing_information"
+      ],
+      "actual_actions": [
+        "request_missing_information"
+      ],
+      "success": true,
+      "comparison": {
+        "all_expected_present": true,
+        "missing_actions": [],
+        "unexpected_actions": []
+      },
+      "timings_ms": {
+        "knowledge": 5104.15,
+        "planner": 7136.25,
+        "reviewer": 14168.1,
+        "executor": 1.08,
+        "total": 26410.8
+      },
+      "review_issues": [
+        "План использует некорректную функцию request_missing_information вместо request_missing_slots. Для запроса слотов необходимо использовать метод request_missing_slots.",
+        "Данные в функции request_missing_information не соответствуют правилам API (неверный формат даты и отсутствие ID арены). Это приведет к ошибке при попытке выполнения."
+      ],
+      "execution_statuses": [
+        {
+          "action": "request_missing_information",
+          "status": "needs_input"
+        }
+      ]
+    },
+    {
+      "input": "Какие правила отмены брони?",
+      "expected_actions": [
+        "request_missing_information"
+      ],
+      "actual_actions": [
+        "request_missing_information"
+      ],
+      "success": true,
+      "comparison": {
+        "all_expected_present": true,
+        "missing_actions": [],
+        "unexpected_actions": []
+      },
+      "timings_ms": {
+        "knowledge": 9683.65,
+        "planner": 5151.41,
+        "reviewer": 7961.91,
+        "executor": 0.88,
+        "total": 22799.35
+      },
+      "review_issues": [],
+      "execution_statuses": [
+        {
+          "action": "request_missing_information",
+          "status": "needs_input"
+        }
+      ]
+    }
+  ]
+}

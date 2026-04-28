@@ -1,0 +1,171 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "expr": "ai_agent_system_runs_total",
+          "legendFormat": "runs",
+          "refId": "A"
+        },
+        {
+          "expr": "ai_agent_system_errors_total",
+          "legendFormat": "errors",
+          "refId": "B"
+        }
+      ],
+      "title": "Runs And Errors",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "id": 2,
+      "targets": [
+        {
+          "expr": "ai_agent_last_run_total_duration_ms",
+          "legendFormat": "total",
+          "refId": "A"
+        },
+        {
+          "expr": "ai_agent_last_run_knowledge_duration_ms",
+          "legendFormat": "knowledge",
+          "refId": "B"
+        },
+        {
+          "expr": "ai_agent_last_run_executor_duration_ms",
+          "legendFormat": "executor",
+          "refId": "C"
+        }
+      ],
+      "title": "Last Run Latency",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "id": 3,
+      "targets": [
+        {
+          "expr": "ai_agent_llm_requests_total",
+          "legendFormat": "llm",
+          "refId": "A"
+        },
+        {
+          "expr": "ai_agent_api_requests_total",
+          "legendFormat": "api",
+          "refId": "B"
+        },
+        {
+          "expr": "ai_agent_memory_retrievals_total",
+          "legendFormat": "memory",
+          "refId": "C"
+        }
+      ],
+      "title": "Requests By Type",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Loki",
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      },
+      "id": 4,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      },
+      "targets": [
+        {
+          "expr": "{job=\"ai-agent\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "Structured Logs",
+      "type": "logs"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 40,
+  "tags": [
+    "ai-agent"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "AI Agent Overview",
+  "uid": "ai-agent-overview",
+  "version": 1,
+  "weekStart": ""
+}

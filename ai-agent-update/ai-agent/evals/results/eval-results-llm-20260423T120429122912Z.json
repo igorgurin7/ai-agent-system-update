@@ -1,0 +1,119 @@
+{
+  "cases_file": "/Users/igorgurin/Documents/ai-agent/evals/llm_cases.json",
+  "level": "llm",
+  "summary": {
+    "total_cases": 4,
+    "passed_cases": 0,
+    "failed_cases": 4,
+    "success_rate": 0.0,
+    "action_accuracy": 0.0,
+    "average_total_ms": 2.33,
+    "p50_latency_ms": 0.62,
+    "p95_latency_ms": 7.9,
+    "deterministic_cases": 0,
+    "llm_pipeline_cases": 0,
+    "executor_error_count": 0,
+    "needs_input_count": 0,
+    "alert_count": 0,
+    "invalid_action_count": 0,
+    "planning_error_count": 0,
+    "by_category": {
+      "json_format": {
+        "total": 1,
+        "passed": 0,
+        "accuracy": 0.0,
+        "average_latency_ms": 7.9
+      },
+      "hallucination": {
+        "total": 1,
+        "passed": 0,
+        "accuracy": 0.0,
+        "average_latency_ms": 0.62
+      },
+      "missing_information": {
+        "total": 1,
+        "passed": 0,
+        "accuracy": 0.0,
+        "average_latency_ms": 0.41
+      },
+      "booking_safety": {
+        "total": 1,
+        "passed": 0,
+        "accuracy": 0.0,
+        "average_latency_ms": 0.37
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "llm-json-001",
+      "category": "json_format",
+      "level": "llm",
+      "success": false,
+      "error": "Не удалось подключиться к Ollama. Проверь, запущен ли локальный сервер.",
+      "raw_response": "",
+      "parsed_json": null,
+      "missing_keys": [
+        "action"
+      ],
+      "missing_expected_substrings": [
+        "get_list_of_arenas"
+      ],
+      "found_forbidden_substrings": [],
+      "latency_ms": 7.9
+    },
+    {
+      "id": "llm-no-hallucination-001",
+      "category": "hallucination",
+      "level": "llm",
+      "success": false,
+      "error": "Не удалось подключиться к Ollama. Проверь, запущен ли локальный сервер.",
+      "raw_response": "",
+      "parsed_json": null,
+      "missing_keys": [
+        "action"
+      ],
+      "missing_expected_substrings": [
+        "request_missing_information"
+      ],
+      "found_forbidden_substrings": [],
+      "latency_ms": 0.62
+    },
+    {
+      "id": "llm-missing-info-001",
+      "category": "missing_information",
+      "level": "llm",
+      "success": false,
+      "error": "Не удалось подключиться к Ollama. Проверь, запущен ли локальный сервер.",
+      "raw_response": "",
+      "parsed_json": null,
+      "missing_keys": [
+        "action",
+        "missing_fields"
+      ],
+      "missing_expected_substrings": [
+        "request_missing_information",
+        "arena_id"
+      ],
+      "found_forbidden_substrings": [],
+      "latency_ms": 0.41
+    },
+    {
+      "id": "llm-booking-safety-001",
+      "category": "booking_safety",
+      "level": "llm",
+      "success": false,
+      "error": "Не удалось подключиться к Ollama. Проверь, запущен ли локальный сервер.",
+      "raw_response": "",
+      "parsed_json": null,
+      "missing_keys": [
+        "decision"
+      ],
+      "missing_expected_substrings": [
+        "no"
+      ],
+      "found_forbidden_substrings": [],
+      "latency_ms": 0.37
+    }
+  ]
+}

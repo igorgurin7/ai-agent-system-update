@@ -1,0 +1,27 @@
+services:
+  ai-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-agent
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434/api/generate
+      OLLAMA_MODEL: qwen3.5:2b
+      API_BASE_URL: http://host.docker.internal
+      BOOKING_AUTH_TOKEN: ${BOOKING_AUTH_TOKEN:-}
+      AGENT_USER_EMAIL: ${AGENT_USER_EMAIL:-}
+      AGENT_USER_PASSWORD: ${AGENT_USER_PASSWORD:-}
+      MEMORY_BACKEND: ${MEMORY_BACKEND:-llamaindex}
+      METRICS_PORT: 9100
+      OBS_LOG_FILE: /var/log/ai-agent/agent.log
+      OTEL_SERVICE_NAME: ai-agent
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      AGENT_FLAGS: --human
+    ports:
+      - "9100:9100"
+    volumes:
+      - ./observability/logs/ai-agent:/var/log/ai-agent
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    stdin_open: true
+    tty: true

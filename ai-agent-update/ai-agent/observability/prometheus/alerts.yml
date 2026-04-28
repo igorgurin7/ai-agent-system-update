@@ -1,0 +1,29 @@
+groups:
+  - name: ai-agent-alerts
+    rules:
+      - alert: AiAgentDown
+        expr: up{job="ai-agent"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "AI Agent metrics endpoint is down"
+          description: "Prometheus cannot scrape ai-agent:9100/metrics."
+
+      - alert: AiAgentExecutorErrors
+        expr: increase(ai_agent_system_errors_total[1m]) > 0
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: "AI Agent executor errors detected"
+          description: "The agent reported system errors during the last minute."
+
+      - alert: AiAgentHighLatency
+        expr: ai_agent_last_run_total_duration_ms > 30000
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: "AI Agent high latency"
+          description: "The last agent run took more than 30 seconds."
